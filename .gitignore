@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+*.pt
+*.zip
+.env*
+data/CUB_200_2011/
+data/segmentations/
+Incoming/*
+!Incoming/.keep
+Predictions/
+experiments/demo_external_portrait.jpg

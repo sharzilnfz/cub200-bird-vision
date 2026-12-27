@@ -1,0 +1,206 @@
+{
+  "run_name": "bench_effnet_b0",
+  "config": {
+    "data_root": "/kaggle/input/datasets/veeralakrishna/200-bird-species-with-11788-images",
+    "manifest": "/tmp/split_manifest.json",
+    "arch": "efficientnet_b0_unet",
+    "pretrained": true,
+    "use_attention": false,
+    "base_ch": 32,
+    "fpn_channels": null,
+    "fpn_repeats": null,
+    "img_size": 256,
+    "epochs": 1,
+    "batch_size": 32,
+    "num_workers": 2,
+    "optimizer": "adamw",
+    "lr": 0.0003,
+    "encoder_lr": null,
+    "weight_decay": 0.0001,
+    "momentum": 0.9,
+    "warmup_epochs": 1,
+    "seg_weight": 1.0,
+    "bce_weight": 0.5,
+    "dice_weight": 0.5,
+    "label_smoothing": 0.05,
+    "aug_strength": "standard",
+    "grad_clip": 1.0,
+    "ema": false,
+    "ema_decay": 0.999,
+    "flip_tta": false,
+    "select_metric": "joint",
+    "seed": 42,
+    "overfit_n": null,
+    "max_steps": 100,
+    "eval_test": false,
+    "eval_only_ckpt": null,
+    "resume": null,
+    "out_dir": "/kaggle/working/bench_effnet_b0",
+    "run_name": "bench_effnet_b0",
+    "resolved_pretrained": true,
+    "resolved_encoder_lr": 2.9999999999999997e-05,
+    "resolved_model_kwargs": {
+      "num_classes": 200,
+      "use_attention": false,
+      "dropout": 0.2,
+      "decoder_channels": [
+        256,
+        128,
+        64,
+        32
+      ]
+    },
+    "selection_rule": "0.5 * top1_acc + 0.5 * fg_iou"
+  },
+  "manifest_sha256": "6df354cdc51d649a3c16c9f5f5cb385dbe4a8bd37a28990b6c91b9cfbfaeefea",
+  "model_info": {
+    "arch": "efficientnet_b0_unet",
+    "total_params": 7183589,
+    "trainable_params": 7183589,
+    "encoder_params": 4007548,
+    "decoder_and_head_params": 3176041,
+    "pretrained_weights_name": "EfficientNet_B0_Weights.IMAGENET1K_V1",
+    "encoder_channels": [
+      16,
+      24,
+      40,
+      112,
+      1280
+    ],
+    "notes": "Pretrained backbone (efficientnet_b0_unet, weights=EfficientNet_B0_Weights.IMAGENET1K_V1) + shared U-Net decoder [256, 128, 64, 32]"
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "num_gpus": 1,
+    "torch_version": "2.11.0+cu130",
+    "python_version": "3.13.16"
+  },
+  "elapsed_sec": 102.775,
+  "peak_vram_mb": 3258.07,
+  "step_time_ms": 376.016,
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "lr": 2.9999999999999997e-06,
+      "lrs": {
+        "encoder_decay": 3e-07,
+        "encoder_no_decay": 3e-07,
+        "head_decay": 2.9999999999999997e-06,
+        "head_no_decay": 2.9999999999999997e-06
+      },
+      "train_total_loss": 5.736959581375122,
+      "train_ce_loss": 5.2624605274200436,
+      "train_seg_loss": 0.474499032497406,
+      "train_bce_loss": 0.37197291672229765,
+      "train_dice_loss": 0.5770251461863518,
+      "val_total_loss": 5.421585819244385,
+      "val_ce_loss": 5.061895370483398,
+      "val_seg_loss": 0.3596904537677765,
+      "val_bce_loss": 0.2226895798444748,
+      "val_dice_loss": 0.49669132232666013,
+      "val_fg_iou": 0.7903732024418764,
+      "val_bg_iou": 0.9641110483712685,
+      "val_miou": 0.8772421254065724,
+      "val_mean_per_image_fg_iou": 0.7771766185760498,
+      "val_top1_acc": 0.086,
+      "val_top5_acc": 0.226,
+      "val_macro_precision": 0.09327576366998892,
+      "val_macro_recall": 0.08600000000000002,
+      "val_macro_f1": 0.06762898471063518,
+      "val_select_score": 0.43818660122093817,
+      "epoch_sec": 102.556
+    }
+  ],
+  "best_epoch": 1,
+  "best_val_metrics": {
+    "total_loss": 5.421585819244385,
+    "ce_loss": 5.061895370483398,
+    "seg_loss": 0.3596904537677765,
+    "bce_loss": 0.2226895798444748,
+    "dice_loss": 0.49669132232666013,
+    "fg_iou": 0.7903732024418764,
+    "bg_iou": 0.9641110483712685,
+    "miou": 0.8772421254065724,
+    "mean_per_image_fg_iou": 0.7771766185760498,
+    "top1_acc": 0.086,
+    "top5_acc": 0.226,
+    "macro_precision": 0.09327576366998892,
+    "macro_recall": 0.08600000000000002,
+    "macro_f1": 0.06762898471063518,
+    "select_metric": "joint",
+    "select_score": 0.43818660122093817,
+    "top_confused_pairs": [
+      {
+        "true_label": 189,
+        "pred_label": 27,
+        "true_name": "Red cockaded Woodpecker",
+        "pred_name": "Brown Creeper",
+        "count": 4
+      },
+      {
+        "true_label": 12,
+        "pred_label": 141,
+        "true_name": "Bobolink",
+        "pred_name": "Black Tern",
+        "count": 3
+      },
+      {
+        "true_label": 20,
+        "pred_label": 175,
+        "true_name": "Eastern Towhee",
+        "pred_name": "Prairie Warbler",
+        "count": 3
+      },
+      {
+        "true_label": 32,
+        "pred_label": 110,
+        "true_name": "Yellow billed Cuckoo",
+        "pred_name": "Loggerhead Shrike",
+        "count": 3
+      },
+      {
+        "true_label": 33,
+        "pred_label": 122,
+        "true_name": "Gray crowned Rosy Finch",
+        "pred_name": "Henslow Sparrow",
+        "count": 3
+      },
+      {
+        "true_label": 49,
+        "pred_label": 89,
+        "true_name": "Eared Grebe",
+        "pred_name": "Red breasted Merganser",
+        "count": 3
+      },
+      {
+        "true_label": 58,
+        "pred_label": 65,
+        "true_name": "California Gull",
+        "pred_name": "Western Gull",
+        "count": 3
+      },
+      {
+        "true_label": 106,
+        "pred_label": 25,
+        "true_name": "Common Raven",
+        "pred_name": "Bronzed Cowbird",
+        "count": 3
+      },
+      {
+        "true_label": 137,
+        "pred_label": 135,
+        "true_name": "Tree Swallow",
+        "pred_name": "Barn Swallow",
+        "count": 3
+      },
+      {
+        "true_label": 166,
+        "pred_label": 167,
+        "true_name": "Hooded Warbler",
+        "pred_name": "Kentucky Warbler",
+        "count": 3
+      }
+    ]
+  }
+}

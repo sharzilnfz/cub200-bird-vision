@@ -1,0 +1,199 @@
+{
+  "run_name": "bench_base_unet",
+  "config": {
+    "data_root": "/kaggle/input/datasets/veeralakrishna/200-bird-species-with-11788-images",
+    "manifest": "/tmp/split_manifest.json",
+    "arch": "base_unet",
+    "pretrained": false,
+    "use_attention": false,
+    "base_ch": 32,
+    "fpn_channels": null,
+    "fpn_repeats": null,
+    "img_size": 256,
+    "epochs": 1,
+    "batch_size": 32,
+    "num_workers": 2,
+    "optimizer": "adamw",
+    "lr": 0.0003,
+    "encoder_lr": null,
+    "weight_decay": 0.0001,
+    "momentum": 0.9,
+    "warmup_epochs": 1,
+    "seg_weight": 1.0,
+    "bce_weight": 0.5,
+    "dice_weight": 0.5,
+    "label_smoothing": 0.05,
+    "aug_strength": "standard",
+    "grad_clip": 1.0,
+    "ema": false,
+    "ema_decay": 0.999,
+    "flip_tta": false,
+    "select_metric": "joint",
+    "seed": 42,
+    "overfit_n": null,
+    "max_steps": 100,
+    "eval_test": false,
+    "eval_only_ckpt": null,
+    "resume": null,
+    "out_dir": "/kaggle/working/bench_base_unet",
+    "run_name": "bench_base_unet",
+    "resolved_pretrained": false,
+    "resolved_encoder_lr": 0.0003,
+    "resolved_model_kwargs": {
+      "num_classes": 200,
+      "base_ch": 32,
+      "use_attention": false,
+      "dropout": 0.2
+    },
+    "selection_rule": "0.5 * top1_acc + 0.5 * fg_iou"
+  },
+  "manifest_sha256": "6df354cdc51d649a3c16c9f5f5cb385dbe4a8bd37a28990b6c91b9cfbfaeefea",
+  "model_info": {
+    "arch": "base_unet",
+    "total_params": 7865641,
+    "trainable_params": 7865641,
+    "encoder_params": 4714208,
+    "decoder_and_head_params": 3151433,
+    "pretrained_weights_name": null,
+    "encoder_channels": [
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "notes": "Faithful 4-stage U-Net (base_ch=32) with bottleneck GAP classifier"
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "num_gpus": 1,
+    "torch_version": "2.11.0+cu130",
+    "python_version": "3.13.16"
+  },
+  "elapsed_sec": 94.748,
+  "peak_vram_mb": 3174.41,
+  "step_time_ms": 367.049,
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "lr": 2.9999999999999997e-06,
+      "lrs": {
+        "all_decay": 2.9999999999999997e-06,
+        "all_no_decay": 2.9999999999999997e-06
+      },
+      "train_total_loss": 5.930367832183838,
+      "train_ce_loss": 5.2739115953445435,
+      "train_seg_loss": 0.6564562237262725,
+      "train_bce_loss": 0.5764518731832504,
+      "train_dice_loss": 0.7364605730772018,
+      "val_total_loss": 5.904530853271484,
+      "val_ce_loss": 5.233835426330566,
+      "val_seg_loss": 0.670695439338684,
+      "val_bce_loss": 0.6995268611907959,
+      "val_dice_loss": 0.6418640160560608,
+      "val_fg_iou": 0.3097773516863508,
+      "val_bg_iou": 0.695985889897482,
+      "val_miou": 0.5028816207919165,
+      "val_mean_per_image_fg_iou": 0.3503943979740143,
+      "val_top1_acc": 0.015,
+      "val_top5_acc": 0.053,
+      "val_macro_precision": 0.0021502894079744104,
+      "val_macro_recall": 0.015,
+      "val_macro_f1": 0.0032225162611223945,
+      "val_select_score": 0.1623886758431754,
+      "epoch_sec": 94.517
+    }
+  ],
+  "best_epoch": 1,
+  "best_val_metrics": {
+    "total_loss": 5.904530853271484,
+    "ce_loss": 5.233835426330566,
+    "seg_loss": 0.670695439338684,
+    "bce_loss": 0.6995268611907959,
+    "dice_loss": 0.6418640160560608,
+    "fg_iou": 0.3097773516863508,
+    "bg_iou": 0.695985889897482,
+    "miou": 0.5028816207919165,
+    "mean_per_image_fg_iou": 0.3503943979740143,
+    "top1_acc": 0.015,
+    "top5_acc": 0.053,
+    "macro_precision": 0.0021502894079744104,
+    "macro_recall": 0.015,
+    "macro_f1": 0.0032225162611223945,
+    "select_metric": "joint",
+    "select_score": 0.1623886758431754,
+    "top_confused_pairs": [
+      {
+        "true_label": 1,
+        "pred_label": 49,
+        "true_name": "Laysan Albatross",
+        "pred_name": "Eared Grebe",
+        "count": 5
+      },
+      {
+        "true_label": 23,
+        "pred_label": 49,
+        "true_name": "Red faced Cormorant",
+        "pred_name": "Eared Grebe",
+        "count": 5
+      },
+      {
+        "true_label": 51,
+        "pred_label": 49,
+        "true_name": "Pied billed Grebe",
+        "pred_name": "Eared Grebe",
+        "count": 5
+      },
+      {
+        "true_label": 64,
+        "pred_label": 49,
+        "true_name": "Slaty backed Gull",
+        "pred_name": "Eared Grebe",
+        "count": 5
+      },
+      {
+        "true_label": 70,
+        "pred_label": 49,
+        "true_name": "Long tailed Jaeger",
+        "pred_name": "Eared Grebe",
+        "count": 5
+      },
+      {
+        "true_label": 85,
+        "pred_label": 49,
+        "true_name": "Pacific Loon",
+        "pred_name": "Eared Grebe",
+        "count": 5
+      },
+      {
+        "true_label": 104,
+        "pred_label": 165,
+        "true_name": "Whip poor Will",
+        "pred_name": "Golden winged Warbler",
+        "count": 5
+      },
+      {
+        "true_label": 144,
+        "pred_label": 49,
+        "true_name": "Elegant Tern",
+        "pred_name": "Eared Grebe",
+        "count": 5
+      },
+      {
+        "true_label": 184,
+        "pred_label": 1,
+        "true_name": "Bohemian Waxwing",
+        "pred_name": "Laysan Albatross",
+        "count": 5
+      },
+      {
+        "true_label": 5,
+        "pred_label": 49,
+        "true_name": "Least Auklet",
+        "pred_name": "Eared Grebe",
+        "count": 4
+      }
+    ]
+  }
+}

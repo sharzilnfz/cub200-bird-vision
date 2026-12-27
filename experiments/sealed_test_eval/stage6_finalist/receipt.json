@@ -1,0 +1,261 @@
+{
+  "run_name": "stage6_finalist_sealed_test",
+  "eval_only_ckpt": "/vol/runs/stage6_hillclimb/s6_step3b_segw_0.5/best.pt",
+  "eval_flip_tta": false,
+  "manifest_sha256": "6df354cdc51d649a3c16c9f5f5cb385dbe4a8bd37a28990b6c91b9cfbfaeefea",
+  "model_info": {
+    "arch": "timm:convnext_small.fb_in22k_ft_in1k_384",
+    "total_params": 52558898,
+    "trainable_params": 52558898,
+    "encoder_params": 49453152,
+    "decoder_and_head_params": 3105746,
+    "pretrained_weights_name": null,
+    "encoder_channels": [
+      96,
+      192,
+      384,
+      768
+    ],
+    "notes": "Pretrained backbone (timm:convnext_small.fb_in22k_ft_in1k_384, weights=None) + shared U-Net decoder [256, 128, 64, 32] + Spatial Attention Gates"
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA L40S",
+    "num_gpus": 1,
+    "torch_version": "2.15.0+cu132",
+    "python_version": "3.12.10"
+  },
+  "eval_hardware": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA L40S",
+    "num_gpus": 1,
+    "torch_version": "2.15.0+cu132",
+    "python_version": "3.12.10"
+  },
+  "eval_elapsed_sec": 319.426,
+  "eval_peak_vram_mb": 2847.22,
+  "best_epoch": 19,
+  "eval_val_metrics": {
+    "total_loss": 1.026378065109253,
+    "ce_loss": 1.0068406085968018,
+    "seg_loss": 0.03907491227984428,
+    "bce_loss": 0.030788283482193948,
+    "dice_loss": 0.047361541092395786,
+    "fg_iou": 0.9282416018828433,
+    "bg_iou": 0.9885114551081775,
+    "miou": 0.9583765284955104,
+    "mean_per_image_fg_iou": 0.9204554557800293,
+    "top1_acc": 0.888,
+    "top5_acc": 0.978,
+    "macro_precision": 0.9005218253968253,
+    "macro_recall": 0.888,
+    "macro_f1": 0.8836683316683316,
+    "select_metric": "top1_acc",
+    "select_score": 0.888,
+    "top_confused_pairs": [
+      {
+        "true_label": 24,
+        "pred_label": 22,
+        "true_name": "Pelagic Cormorant",
+        "pred_name": "Brandt Cormorant",
+        "count": 3
+      },
+      {
+        "true_label": 29,
+        "pred_label": 28,
+        "true_name": "Fish Crow",
+        "pred_name": "American Crow",
+        "count": 3
+      },
+      {
+        "true_label": 58,
+        "pred_label": 65,
+        "true_name": "California Gull",
+        "pred_name": "Western Gull",
+        "count": 3
+      },
+      {
+        "true_label": 140,
+        "pred_label": 143,
+        "true_name": "Artic Tern",
+        "pred_name": "Common Tern",
+        "count": 3
+      },
+      {
+        "true_label": 143,
+        "pred_label": 145,
+        "true_name": "Common Tern",
+        "pred_name": "Forsters Tern",
+        "count": 3
+      },
+      {
+        "true_label": 144,
+        "pred_label": 142,
+        "true_name": "Elegant Tern",
+        "pred_name": "Caspian Tern",
+        "count": 3
+      },
+      {
+        "true_label": 36,
+        "pred_label": 42,
+        "true_name": "Acadian Flycatcher",
+        "pred_name": "Yellow bellied Flycatcher",
+        "count": 2
+      },
+      {
+        "true_label": 42,
+        "pred_label": 38,
+        "true_name": "Yellow bellied Flycatcher",
+        "pred_name": "Least Flycatcher",
+        "count": 2
+      },
+      {
+        "true_label": 61,
+        "pred_label": 64,
+        "true_name": "Herring Gull",
+        "pred_name": "Slaty backed Gull",
+        "count": 2
+      },
+      {
+        "true_label": 70,
+        "pred_label": 71,
+        "true_name": "Long tailed Jaeger",
+        "pred_name": "Pomarine Jaeger",
+        "count": 2
+      }
+    ]
+  },
+  "test_metrics": {
+    "total_loss": 0.959496861311498,
+    "ce_loss": 0.939991740387063,
+    "seg_loss": 0.03901024737572481,
+    "bce_loss": 0.030704692703719012,
+    "dice_loss": 0.04731580207666365,
+    "fg_iou": 0.9273179377234041,
+    "bg_iou": 0.9888180681786587,
+    "miou": 0.9580680029510313,
+    "mean_per_image_fg_iou": 0.9207177758216858,
+    "top1_acc": 0.8974801518812565,
+    "top5_acc": 0.979288919571971,
+    "macro_precision": 0.9005405653938392,
+    "macro_recall": 0.8984230960347509,
+    "macro_f1": 0.8966717785976438,
+    "select_metric": "top1_acc",
+    "select_score": 0.8974801518812565,
+    "top_confused_pairs": [
+      {
+        "true_label": 145,
+        "pred_label": 143,
+        "true_name": "Forsters Tern",
+        "pred_name": "Common Tern",
+        "count": 13
+      },
+      {
+        "true_label": 28,
+        "pred_label": 29,
+        "true_name": "American Crow",
+        "pred_name": "Fish Crow",
+        "count": 12
+      },
+      {
+        "true_label": 143,
+        "pred_label": 140,
+        "true_name": "Common Tern",
+        "pred_name": "Artic Tern",
+        "count": 12
+      },
+      {
+        "true_label": 58,
+        "pred_label": 65,
+        "true_name": "California Gull",
+        "pred_name": "Western Gull",
+        "count": 11
+      },
+      {
+        "true_label": 70,
+        "pred_label": 71,
+        "true_name": "Long tailed Jaeger",
+        "pred_name": "Pomarine Jaeger",
+        "count": 11
+      },
+      {
+        "true_label": 110,
+        "pred_label": 111,
+        "true_name": "Loggerhead Shrike",
+        "pred_name": "Great Grey Shrike",
+        "count": 10
+      },
+      {
+        "true_label": 21,
+        "pred_label": 104,
+        "true_name": "Chuck will Widow",
+        "pred_name": "Whip poor Will",
+        "count": 9
+      },
+      {
+        "true_label": 29,
+        "pred_label": 28,
+        "true_name": "Fish Crow",
+        "pred_name": "American Crow",
+        "count": 8
+      },
+      {
+        "true_label": 22,
+        "pred_label": 24,
+        "true_name": "Brandt Cormorant",
+        "pred_name": "Pelagic Cormorant",
+        "count": 7
+      },
+      {
+        "true_label": 58,
+        "pred_label": 63,
+        "true_name": "California Gull",
+        "pred_name": "Ring billed Gull",
+        "count": 7
+      }
+    ]
+  },
+  "test_eval_flip_tta": false,
+  "config": {
+    "data_root": "/vol/data",
+    "manifest": "/vol/data/split_manifest.json.gz",
+    "arch": "timm:convnext_small.fb_in22k_ft_in1k_384",
+    "pretrained": true,
+    "use_attention": true,
+    "base_ch": 32,
+    "fpn_channels": null,
+    "fpn_repeats": null,
+    "img_size": 384,
+    "epochs": 25,
+    "batch_size": 16,
+    "num_workers": 2,
+    "optimizer": "adamw",
+    "lr": 0.0003,
+    "encoder_lr": null,
+    "weight_decay": 0.0001,
+    "momentum": 0.9,
+    "warmup_epochs": 1,
+    "seg_weight": 0.5,
+    "bce_weight": 0.5,
+    "dice_weight": 0.5,
+    "label_smoothing": 0.05,
+    "aug_strength": "standard",
+    "grad_clip": 1.0,
+    "ema": false,
+    "ema_decay": 0.999,
+    "flip_tta": false,
+    "select_metric": "top1_acc",
+    "seed": 42,
+    "overfit_n": null,
+    "max_steps": null,
+    "eval_test": true,
+    "eval_only_ckpt": "/vol/runs/stage6_hillclimb/s6_step3b_segw_0.5/best.pt",
+    "resume": null,
+    "out_dir": "/vol/runs/sealed_test_eval/stage6_finalist",
+    "run_name": "stage6_finalist_sealed_test"
+  },
+  "elapsed_sec": 319.426,
+  "peak_vram_mb": 2847.22,
+  "step_time_ms": null,
+  "epoch_history": []
+}

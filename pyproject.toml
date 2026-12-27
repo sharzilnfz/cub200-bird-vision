@@ -1,0 +1,24 @@
+[project]
+name = "cse428-cub200"
+version = "0.1.0"
+description = "CUB-200-2011 Multi-Task Semantic Segmentation & Fine-Grained Species Classification"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "timm",
+    "numpy",
+    "pillow",
+    "matplotlib",
+    "seaborn",
+    "scikit-learn",
+    "tqdm",
+    "pytest",
+    "jupyter",
+    "ipykernel",
+    "nbconvert",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,0 +1,262 @@
+{
+  "run_name": "core_base_unet_sealed_test",
+  "eval_only_ckpt": "/vol/runs/stage2_core/base_unet/best.pt",
+  "eval_flip_tta": false,
+  "manifest_sha256": "6df354cdc51d649a3c16c9f5f5cb385dbe4a8bd37a28990b6c91b9cfbfaeefea",
+  "model_info": {
+    "arch": "base_unet",
+    "total_params": 7865641,
+    "trainable_params": 7865641,
+    "encoder_params": 4714208,
+    "decoder_and_head_params": 3151433,
+    "pretrained_weights_name": null,
+    "encoder_channels": [
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "notes": "Faithful 4-stage U-Net (base_ch=32) with bottleneck GAP classifier"
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA L40S",
+    "num_gpus": 1,
+    "torch_version": "2.15.0+cu132",
+    "python_version": "3.12.10"
+  },
+  "eval_hardware": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA L40S",
+    "num_gpus": 1,
+    "torch_version": "2.15.0+cu132",
+    "python_version": "3.12.10"
+  },
+  "eval_elapsed_sec": 39.728,
+  "eval_peak_vram_mb": 2844.06,
+  "best_epoch": 40,
+  "best_val_metrics": {
+    "total_loss": 2.7768558378219605,
+    "ce_loss": 2.671619853019714,
+    "seg_loss": 0.10523598098754883,
+    "bce_loss": 0.08382145768404006,
+    "dice_loss": 0.1266505060195923,
+    "fg_iou": 0.8145200886574921,
+    "bg_iou": 0.9689304828884292,
+    "miou": 0.8917252857729607,
+    "mean_per_image_fg_iou": 0.8161448836326599,
+    "top1_acc": 0.428,
+    "top5_acc": 0.733,
+    "macro_precision": 0.44961760461760464,
+    "macro_recall": 0.428,
+    "macro_f1": 0.4129562769102243,
+    "select_metric": "top1_acc",
+    "select_score": 0.428,
+    "top_confused_pairs": [
+      {
+        "true_label": 4,
+        "pred_label": 23,
+        "true_name": "Crested Auklet",
+        "pred_name": "Red faced Cormorant",
+        "count": 3
+      },
+      {
+        "true_label": 16,
+        "pred_label": 139,
+        "true_name": "Cardinal",
+        "pred_name": "Summer Tanager",
+        "count": 3
+      },
+      {
+        "true_label": 31,
+        "pred_label": 32,
+        "true_name": "Mangrove Cuckoo",
+        "pred_name": "Yellow billed Cuckoo",
+        "count": 3
+      },
+      {
+        "true_label": 58,
+        "pred_label": 65,
+        "true_name": "California Gull",
+        "pred_name": "Western Gull",
+        "count": 3
+      },
+      {
+        "true_label": 122,
+        "pred_label": 123,
+        "true_name": "Henslow Sparrow",
+        "pred_name": "Le Conte Sparrow",
+        "count": 3
+      },
+      {
+        "true_label": 143,
+        "pred_label": 140,
+        "true_name": "Common Tern",
+        "pred_name": "Artic Tern",
+        "count": 3
+      },
+      {
+        "true_label": 144,
+        "pred_label": 142,
+        "true_name": "Elegant Tern",
+        "pred_name": "Caspian Tern",
+        "count": 3
+      },
+      {
+        "true_label": 1,
+        "pred_label": 2,
+        "true_name": "Laysan Albatross",
+        "pred_name": "Sooty Albatross",
+        "count": 2
+      },
+      {
+        "true_label": 6,
+        "pred_label": 4,
+        "true_name": "Parakeet Auklet",
+        "pred_name": "Crested Auklet",
+        "count": 2
+      },
+      {
+        "true_label": 14,
+        "pred_label": 137,
+        "true_name": "Lazuli Bunting",
+        "pred_name": "Tree Swallow",
+        "count": 2
+      }
+    ]
+  },
+  "test_metrics": {
+    "total_loss": 2.753098467032499,
+    "ce_loss": 2.649079287344314,
+    "seg_loss": 0.1040191821468506,
+    "bce_loss": 0.08110005539945787,
+    "dice_loss": 0.12693830944975779,
+    "fg_iou": 0.8133344843081863,
+    "bg_iou": 0.9698277361031477,
+    "miou": 0.891581110205667,
+    "mean_per_image_fg_iou": 0.8157063722610474,
+    "top1_acc": 0.42302381774249226,
+    "top5_acc": 0.7438729720400414,
+    "macro_precision": 0.42818511058199776,
+    "macro_recall": 0.42539837589559437,
+    "macro_f1": 0.41784674268303923,
+    "select_metric": "top1_acc",
+    "select_score": 0.42302381774249226,
+    "top_confused_pairs": [
+      {
+        "true_label": 144,
+        "pred_label": 142,
+        "true_name": "Elegant Tern",
+        "pred_name": "Caspian Tern",
+        "count": 15
+      },
+      {
+        "true_label": 102,
+        "pred_label": 101,
+        "true_name": "Sayornis",
+        "pred_name": "Western Wood Pewee",
+        "count": 11
+      },
+      {
+        "true_label": 110,
+        "pred_label": 111,
+        "true_name": "Loggerhead Shrike",
+        "pred_name": "Great Grey Shrike",
+        "count": 10
+      },
+      {
+        "true_label": 101,
+        "pred_label": 39,
+        "true_name": "Western Wood Pewee",
+        "pred_name": "Olive sided Flycatcher",
+        "count": 9
+      },
+      {
+        "true_label": 160,
+        "pred_label": 176,
+        "true_name": "Blue winged Warbler",
+        "pred_name": "Prothonotary Warbler",
+        "count": 9
+      },
+      {
+        "true_label": 183,
+        "pred_label": 182,
+        "true_name": "Louisiana Waterthrush",
+        "pred_name": "Northern Waterthrush",
+        "count": 9
+      },
+      {
+        "true_label": 194,
+        "pred_label": 198,
+        "true_name": "Carolina Wren",
+        "pred_name": "Winter Wren",
+        "count": 9
+      },
+      {
+        "true_label": 41,
+        "pred_label": 138,
+        "true_name": "Vermilion Flycatcher",
+        "pred_name": "Scarlet Tanager",
+        "count": 8
+      },
+      {
+        "true_label": 181,
+        "pred_label": 179,
+        "true_name": "Yellow Warbler",
+        "pred_name": "Wilson Warbler",
+        "count": 8
+      },
+      {
+        "true_label": 30,
+        "pred_label": 32,
+        "true_name": "Black billed Cuckoo",
+        "pred_name": "Yellow billed Cuckoo",
+        "count": 7
+      }
+    ]
+  },
+  "test_eval_flip_tta": false,
+  "config": {
+    "data_root": "/vol/data",
+    "manifest": "/vol/data/split_manifest.json.gz",
+    "arch": "base_unet",
+    "pretrained": false,
+    "use_attention": false,
+    "base_ch": 32,
+    "fpn_channels": null,
+    "fpn_repeats": null,
+    "img_size": 256,
+    "epochs": 25,
+    "batch_size": 32,
+    "num_workers": 6,
+    "optimizer": "adamw",
+    "lr": 0.0003,
+    "encoder_lr": null,
+    "weight_decay": 0.0001,
+    "momentum": 0.9,
+    "warmup_epochs": 1,
+    "seg_weight": 1.0,
+    "bce_weight": 0.5,
+    "dice_weight": 0.5,
+    "label_smoothing": 0.05,
+    "aug_strength": "standard",
+    "grad_clip": 1.0,
+    "ema": false,
+    "ema_decay": 0.999,
+    "flip_tta": false,
+    "select_metric": "top1_acc",
+    "seed": 42,
+    "overfit_n": null,
+    "max_steps": null,
+    "eval_test": true,
+    "eval_only_ckpt": "/vol/runs/stage2_core/base_unet/best.pt",
+    "resume": null,
+    "out_dir": "/vol/runs/sealed_test_eval/core_base_unet",
+    "run_name": "core_base_unet_sealed_test"
+  },
+  "elapsed_sec": 39.728,
+  "peak_vram_mb": 2844.06,
+  "step_time_ms": null,
+  "epoch_history": []
+}
