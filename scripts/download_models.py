@@ -29,7 +29,7 @@ def restore(relative, expected):
     print("Downloading", relative, flush=True)
     with tempfile.TemporaryDirectory(dir=target.parent) as temp:
         part = Path(temp) / "checkpoint"
-        with urlopen(RELEASE + relative.replace("/", "--"), timeout=120) as response:
+        with urlopen(RELEASE + relative.replace("/", "--") + "?download=1", timeout=120) as response:
             with part.open("wb") as output:
                 shutil.copyfileobj(response, output)
         if checksum(part) != expected:
