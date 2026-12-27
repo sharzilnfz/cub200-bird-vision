@@ -47,6 +47,6 @@ BiFPN improved the outline over Base U-Net while species accuracy fell. The fina
 | [scripts](scripts/) | Model downloads and split generation |
 | [data](data/) | Frozen split and exact photo lookup |
 | [experiments](experiments/) | Training settings, curves, test predictions and confusion matrices |
-| [tests](tests/) | Run `uv run pytest -q` to check the pipeline |
+| [tests](tests/) | After dataset setup, run `uv run pytest -q` to check the pipeline |
 
 To inspect the training options run `uv run python -m src.train --help`. Training and evaluation use 4,994 training images, 1,000 validation images and 5,794 test images. Only training images receive random augmentation.
