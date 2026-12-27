@@ -7,7 +7,7 @@ from src.demo import DemoModelRegistry
 
 def add_extras(registry: DemoModelRegistry) -> list[str]:
     """Register experiments without loading their weights or changing the test roster."""
-    root = Path(__file__).resolve().parent / "experiments"
+    root = Path(__file__).resolve().parents[1] / "experiments"
     trials = [
         "stage5_bonus2_grid/adamw_1e-3/best",
         "stage5_bonus2_grid/adamw_1e-4/best",

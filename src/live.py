@@ -7,7 +7,7 @@ os.environ["HF_HUB_OFFLINE"] = "1"
 from src.demo import DemoModelRegistry
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 EXP = ROOT / "experiments"
 CORE = ["core_base_unet", "core_attention_unet", "stage6_finalist"]
