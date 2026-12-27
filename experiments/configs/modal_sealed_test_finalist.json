@@ -1,0 +1,7 @@
+[
+  {
+    "rel_out": "sealed_test_eval/stage6_finalist",
+    "run_name": "stage6_finalist_sealed_test",
+    "args": "--eval-only-ckpt /vol/runs/stage6_hillclimb/s6_step3b_segw_0.5/best.pt --eval-test --arch timm:convnext_small.fb_in22k_ft_in1k_384 --pretrained --use-attention --img-size 384 --batch-size 16 --seg-weight 0.5 --select-metric top1_acc --num-workers 2"
+  }
+]

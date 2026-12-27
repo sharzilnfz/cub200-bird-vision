@@ -1,0 +1,32 @@
+[
+  {
+    "rel_out": "stage2_core/base_unet",
+    "run_name": "core_base_unet",
+    "args": "--arch base_unet --no-pretrained --base-ch 32 --img-size 256 --epochs 40 --batch-size 32 --optimizer adamw --lr 1e-3 --weight-decay 1e-4 --warmup-epochs 2 --label-smoothing 0.05 --aug-strength standard --seed 42 --select-metric joint"
+  },
+  {
+    "rel_out": "stage2_core/attention_unet",
+    "run_name": "core_attention_unet",
+    "args": "--arch attention_unet --no-pretrained --base-ch 32 --img-size 256 --epochs 40 --batch-size 32 --optimizer adamw --lr 1e-3 --weight-decay 1e-4 --warmup-epochs 2 --label-smoothing 0.05 --aug-strength standard --seed 42 --select-metric joint"
+  },
+  {
+    "rel_out": "stage3a_bonus1/mobilenet_v3_large_unet",
+    "run_name": "bonus1_mobilenet_v3_large",
+    "args": "--arch mobilenet_v3_large_unet --pretrained --img-size 256 --epochs 30 --batch-size 32 --optimizer adamw --lr 3e-4 --encoder-lr 3e-5 --weight-decay 1e-4 --warmup-epochs 1 --label-smoothing 0.05 --aug-strength standard --seed 42 --select-metric top1_acc"
+  },
+  {
+    "rel_out": "stage3a_bonus1/efficientnet_b0_unet",
+    "run_name": "bonus1_efficientnet_b0",
+    "args": "--arch efficientnet_b0_unet --pretrained --img-size 256 --epochs 30 --batch-size 32 --optimizer adamw --lr 3e-4 --encoder-lr 3e-5 --weight-decay 1e-4 --warmup-epochs 1 --label-smoothing 0.05 --aug-strength standard --seed 42 --select-metric top1_acc"
+  },
+  {
+    "rel_out": "stage4_bonus3/bifpn_unet",
+    "run_name": "bonus3_bifpn_unet",
+    "args": "--arch bifpn_unet --no-pretrained --base-ch 32 --fpn-channels 64 --fpn-repeats 3 --img-size 256 --epochs 40 --batch-size 32 --optimizer adamw --lr 1e-3 --weight-decay 1e-4 --warmup-epochs 2 --label-smoothing 0.05 --aug-strength standard --seed 42 --select-metric joint"
+  },
+  {
+    "rel_out": "stage4_bonus3/bifpn_unet_scaled",
+    "run_name": "bonus3_bifpn_unet_scaled",
+    "args": "--arch bifpn_unet_scaled --no-pretrained --base-ch 32 --fpn-channels 80 --fpn-repeats 4 --img-size 320 --epochs 40 --batch-size 32 --optimizer adamw --lr 1e-3 --weight-decay 1e-4 --warmup-epochs 2 --label-smoothing 0.05 --aug-strength standard --seed 42 --select-metric joint"
+  }
+]

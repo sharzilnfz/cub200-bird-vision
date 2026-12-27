@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSE428 · Oral practice</title>
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}body{margin:0 auto;max-width:740px;font:15px/1.45 var(--font-sans,system-ui,sans-serif);color:var(--foreground,CanvasText)}
+small,.note{font-size:13px;color:var(--muted-foreground,GrayText)}h1{font-size:21px;line-height:1.32;margin:.5em 0 .8em;letter-spacing:-.025em}
+p{margin:9px 0}section{border-block:1px solid var(--border,#8886);padding-block:12px;margin-block:14px}
+#chart{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 12px;font-size:13px;font-variant-numeric:tabular-nums}
+.line{display:flex;align-items:center;gap:6px;height:22px}.bar{background:var(--chart-1,#137a77);border-radius:3px;height:10px;flex-shrink:0}.other{background:var(--chart-2,#c77927)}
+.a,.b{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;background:var(--chart-1,#137a77)}.b{background:var(--chart-2,#c77927);margin-left:18px}
+nav,header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}button,select{font:inherit;font-size:14px;color:inherit;cursor:pointer;padding:8px 12px;border:1px solid var(--border,#8888);background:var(--card,Canvas);border-radius:var(--radius,7px)}
+button:hover,select:hover{border-color:currentColor}#show{background:var(--primary,#125b58);color:var(--primary-foreground,white);border-color:transparent;font-weight:600}
+#answer{padding:12px 0}#answer strong{display:block;padding-top:6px;font-size:13px}
+#status{margin-top:10px}#step{font-variant-numeric:tabular-nums}#plot[hidden],#answer[hidden]{display:none}
+@media(max-width:480px){h1{font-size:18px}button,select{font-size:13px;padding:8px}#chart{gap:6px;font-size:12px}.line{height:20px}}
+</style></head><body>
+<header><select id="topic" aria-label="Practice topic"><option value="">All topics</option></select><small id="step"></small></header>
+<main aria-live="polite">
+<h1 id="question"></h1>
+<section id="plot">
+<div><span class="a"></span>Top-1 accuracy <span class="b"></span>Binary mIoU</div>
+<p class="note">Official test · 5,794 images · 256 px · trained from scratch</p>
+<div id="chart"></div>
+</section>
+<p class="note">Answer aloud. Point to a function or an experiment that supports your answer.</p>
+<div id="answer" hidden><span id="explanation"></span><strong id="evidence"></strong></div>
+</main>
+<nav><button id="show">Reveal answer</button><button id="back">Previous</button><button id="next">Next</button><button id="shuffle">Shuffle</button></nav>
+<div class="note" id="status"></div>
+<script>
+const cards = [
+["Core","Which decoder would you choose if masks matter most? What would you give up?","At 256 px BiFPN has the highest mIoU at 91.31%, but its Top-1 is 39.99%. Attention has the best Top-1 here at 43.61%. I would choose BiFPN for outlines. The classifier can miss a species even when the mask fits well.","Section 7 · Compare the 256 px rows. Explain why the 320 px run is a separate comparison."],
+["Data","How do 11,788 photographs become three splits?","Keep the official 5,794 test photos separate. From the other 5,994 take five per species with seed 42 for validation. That gives 1,000 validation and 4,994 training photos. Use validation to select weights.","scripts/make_splits.py · build_manifest"],
+["Data","Why does CUB ID 1118 select test index 517?","An ID refers to the whole dataset. A split index is the zero-based position after filtering the ordered records. A third number, the class label, is the original species ID minus one.","Cell A · Set image_id to 1118."],
+["Data","What happens at raw values 127 and 128? Where does 0.5 enter?","The annotation threshold is inclusive at 128. Those bytes become background and bird respectively. The network emits logits. After sigmoid the prediction threshold is 0.5. In the demo we resize the probability map before applying it.","data.binarize_mask and demo.predict_and_display"],
+["Data","Why keep two masks? Could the black border distort the score?","The target says where the bird is. The validity map marks real pixels, including background. Ignoring padded pixels prevents a model from earning background credit for borders. The network can still see the padded input.","Section 2 · Point out a white valid region outside the bird."],
+["Data","If I flip only the image, what breaks?","Pixels and labels lose alignment. Apply the same flip and affine parameters to image, mask and validity. Use nearest interpolation for labels. Color jitter affects RGB alone. Only training uses these random changes.","data.PairedTransform.__call__"],
+["Core","Sketch the first decoder join at 256 px.","The bottleneck has 512 channels at 16 by 16. The transposed convolution yields 256 at 32 by 32. Concatenate the equally sized s4 skip to get 512 channels. DoubleConv returns 256. Concatenation is along the channel axis.","models.UNet.forward · Trace d4."],
+["Core","Why attach the classifier before the decoder?","The brief asks for the encoder output. Global average pooling compresses each bottleneck channel to a single number. Dropout and a linear layer map 512 numbers to 200 logits. Both tasks can train the encoder.","models.ClassifierHead.forward and models.UNet.forward"],
+["Core","How can gates affect classification if the classifier never reads them?","Gates affect the mask and the gradient path during joint training. That training can change the shared encoder. For a fixed model at inference, changing only a downstream gate cannot change class logits in this architecture.","Section 3 · Locate class_logits before the first gate."],
+["Core","Are the four gate maps four predicted masks?","No. Each gate uses projected decoder context and a skip feature to predict a spatial multiplier. The mask comes from the final one-channel output with its own loss. A gate can retain useful context outside the bird.","models.AttentionGate.compute_alpha"],
+["Training","If CE is 2, BCE is 0.4 and Dice loss is 0.2, what is the finalist loss?","The segmentation loss is 0.5 times each component, or 0.3. The finalist multiplies this by 0.5 and adds CE, giving 2.15. The core would give 2.30.","Lab · train.train_one_epoch"],
+["Training","Why use both BCE and soft Dice?","BCE penalizes individual pixel decisions. Dice measures relative foreground overlap. Soft probabilities preserve a gradient. Padding is excluded. Dice reductions use float32 for stability under mixed precision.","metrics.masked_bce_dice_loss"],
+["Training","What do zero_grad, backward and step each do?","Clear stale gradients, differentiate the joint loss, then update parameters using the gradients. The trainer clips gradient norm before stepping. On CUDA it unscales first. The scheduler advances after an actual optimizer update.","Lab · Point to a changed encoder parameter and both head gradients."],
+["Training","Why save Attention at epoch 38 instead of 40?","The joint validation score was about 0.62475 at 38 and 0.62186 at 40. A strict improvement replaces best.pt. Training to 40 lets us check later epochs. The last checkpoint supports resuming.","Section 9 · Show the Attention record."],
+["Training","What did the 16-image overfit exercise prove?","It tested whether the training path could fit a tiny repeated set. Those first 16 training examples belong to one species. Validation reused them for this diagnostic. It is weak evidence for classification and cannot estimate generalization.","data.build_dataloaders · overfit_n branch"],
+["Metrics","TP is 1,887, FP is 225 and FN is 314. What score can you compute?","Foreground IoU is 1887 divided by 2426, about 77.78%. Binary mIoU also needs the background result. Demo IoU is measured after resizing back to the original photo.","Section 3 · Attention on test position 517"],
+["Metrics","How can 92.73% foreground IoU give 95.81% mIoU?","Compute foreground and background ratios separately from pooled valid pixels. Average 92.7318% and 98.8818%. The result differs from averaging the individual bird IoUs, which gives 92.07%.","metrics.MetricTracker.compute"],
+["Metrics","A true bird is ranked second and its mask scores 95.1%. What counts as correct?","Top-1 misses, Top-5 hits and mask IoU remains high. A good location estimate does not uniquely identify a species. On test index 3, the finalist calls a Black footed Albatross a Sooty Albatross.","Section 8 · Run the failure example."],
+["Metrics","What does a row-normalized confusion matrix tell you?","For each true species, read across its prediction distribution. The diagonal gives its recall. For precision, use the predicted column of the raw counts. Compute F1 for each species before averaging all 200.","demo.plot_confusion_matrix_panel and metrics.MetricTracker.compute"],
+["Metrics","Can the predictions archive alone give pooled bird IoU?","It contains per-image IoU, without each union size. The mean of those ratios gives equal image weight. Pooled IoU requires summed intersections and unions or another pixel evaluation.","Section 9 · Inspect the archive keys."],
+["Bonuses","Did you just swap the final linear layer for Bonus 1?","We used MobileNetV3-Large, EfficientNet-B0 and DenseNet-121 as pretrained encoders. Each supplies feature maps to a U-Net decoder and the last feature feeds a new 200-class head. DenseNet led on test Top-1 at 75.56% under the shared recipe.","Section 5 · models.PretrainedEncoderUNet.forward"],
+["Bonuses","Why use a smaller encoder learning rate?","Pretrained features are already useful. Smaller updates limit how rapidly they change while new layers learn. The encoder was trainable. The head used 0.0003 and the encoder used 0.00003 in Bonus 1.","models.get_param_groups"],
+["Bonuses","Does the sweep prove SGD is better than AdamW?","No. AdamW led 71.7% to 71.5% in the short validation comparison. SGD led 72.9% to 72.7% in fresh longer runs. Only one rate overlaps. The ranking depends on the metric, schedule and settings tested.","Section 6 · Show six short runs and both fresh long runs."],
+["Bonuses","Why not resume the best 15-epoch run for another 15?","Cosine decay depends on the planned total number of updates. A 30-epoch schedule starts with a different trajectory. Both candidates got fresh 30-epoch schedules to compare the longer budget.","train._build_scheduler"],
+["Bonuses","Which part of EfficientDet is present? Draw one bidirectional connection.","We adapted weighted BiFPN to the decoder. Top-down passes bring context to finer levels. Returning to P3 combines original P3, top-down P3 and downsampled P2. The output is a pixel mask. There are no box heads.","models.BiFPNCell.forward and models.BiFPNUNet.forward"],
+["Bonuses","Why are BiFPN weights different from Attention gates?","BiFPN learns scalar contributions per input edge, applies ReLU and divides by the positive sum plus epsilon. Gates produce spatial multipliers for each input image. BiFPN uses separable convolution after node fusion.","Section 7 · Compare the four numbers with section 3's maps."],
+["Bonuses","Did higher resolution cause the scaled BiFPN improvement?","We changed 256 to 320 px, channel width 64 to 80 and repeats three to four together. The combined setting improved segmentation and reduced Top-1. Isolating resolution would require a controlled comparison.","Section 7 · Read model_kwargs for both models."],
+["Demo","The instructor hands you a photo with no annotation. What do you report?","Give the predicted class, ranked alternatives and overlay. Preserve the three panels. Original class and true mask are unavailable. Without a true mask there is no measurable IoU. A classifier score is not mask overlap.","Cell B · Try the default portrait."],
+["Demo","Why can a pretrained model run offline with pretrained=False?","That flag avoids downloading initialization weights during reconstruction. The loader then fills the architecture with the trained state dictionary from best.pt and switches to evaluation mode.","demo.load_checkpoint"],
+["Demo","Can the 89.75% result be credited to Attention U-Net?","That number is 5,200 of 5,794 for pretrained ConvNeXt-Small with attention at 384 px. The matched scratch Attention model scored 43.61%. The finalist also changed pretraining, resolution and training settings.","Section 9 · Show the two distinct rows."],
+["Demo","Which files would you show to prove a result?","Start with the launch arguments and training receipt. Show validation selection, the checkpoint entry in the frozen roster, the test receipt and the prediction archive. Recompute Top-1 from saved labels. A file hash checks identity, not the whole experimental history.","Section 9 · Change key to the requested run."]
+]
+const el=id=>document.getElementById(id),topic=el("topic")
+for(const name of new Set(cards.map(c=>c[0])))topic.add(new Option(name,name))
+for(const [name,a,b] of [["Base U-Net",42.30,89.16],["Attention U-Net",43.61,89.48],["BiFPN",39.99,91.31]]){
+ const label=document.createElement("div"),pair=document.createElement("div")
+ label.textContent=name
+ for(const [i,n] of [a,b].entries()){
+  const line=document.createElement("div"),bar=document.createElement("span")
+  line.className="line";bar.className=i?"bar other":"bar"
+  bar.style.width="calc("+n+"% - "+(n*.57)+"px)"
+  line.append(bar,n.toFixed(2)+"%");pair.append(line)
+ }
+ el("chart").append(label,pair)
+}
+let deck=cards.slice(),index=0,seen=new Set()
+function draw(){
+ const c=deck[index]
+ el("question").textContent=c[1]; el("explanation").textContent=c[2];el("evidence").textContent=c[3]
+ el("step").textContent=c[0]+" · "+(index+1)+" / "+deck.length
+ el("plot").hidden=c!==cards[0];el("answer").hidden=true;el("show").textContent="Reveal answer"
+ el("status").textContent=seen.size+" of "+cards.length+" answers opened this session"
+}
+topic.onchange=()=>{deck=cards.filter(c=>!topic.value||topic.value===c[0]);index=0;draw()}
+el("show").onclick=()=>{const answer=el("answer");answer.hidden=!answer.hidden
+ el("show").textContent=answer.hidden?"Reveal answer":"Hide answer"
+ seen.add(deck[index]);el("status").textContent=seen.size+" of "+cards.length+" answers opened this session"}
+el("next").onclick=()=>{index=(index+1)%deck.length;draw()}
+el("back").onclick=()=>{index=(index+deck.length-1)%deck.length;draw()}
+el("shuffle").onclick=()=>{for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}index=0;draw()}
+draw()
+</script></body></html>

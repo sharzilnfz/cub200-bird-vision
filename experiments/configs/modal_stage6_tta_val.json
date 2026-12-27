@@ -1,0 +1,7 @@
+[
+  {
+    "rel_out": "stage6_hillclimb/s6_step3b_segw_0.5_tta_val",
+    "run_name": "s6_step3b_segw_0.5_tta_val",
+    "args": "--eval-only-ckpt /vol/runs/stage6_hillclimb/s6_step3b_segw_0.5/best.pt --flip-tta --batch-size 16 --img-size 384 --seg-weight 0.5 --select-metric top1_acc"
+  }
+]

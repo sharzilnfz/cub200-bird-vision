@@ -2,7 +2,20 @@
 
 One bird photograph goes into a shared encoder. A decoder outlines the bird and a classifier predicts one of 200 species. This CSE428 project compares Base U-Net, Attention U-Net, pretrained encoders and a bidirectional feature pyramid decoder on CUB-200-2011.
 
-[Open in Colab](https://colab.research.google.com/github/sharzilnfz/cub200-bird-vision/blob/main/notebooks/Colab.ipynb) · [Local notebook](notebooks/Local.ipynb) · [Model downloads](https://github.com/sharzilnfz/cub200-bird-vision/releases/tag/v1.0) · [Experiment guide](experiments/README.md)
+[Main project notebook](notebooks/CSE428_CUB200_Project.ipynb) · [Open in Colab](https://colab.research.google.com/github/sharzilnfz/cub200-bird-vision/blob/main/notebooks/Colab.ipynb) · [Local notebook](notebooks/Local.ipynb) · [Model downloads](https://github.com/sharzilnfz/cub200-bird-vision/releases/tag/v1.0) · [Experiment guide](experiments/README.md)
+
+## Choose a notebook
+
+| Notebook | Use it for |
+|---|---|
+| [Main project report](notebooks/CSE428_CUB200_Project.ipynb) | Original ten sections, model comparisons, paired bootstrap intervals, test metrics and CPU timing |
+| [Classroom](notebooks/CSE428_Classroom.ipynb) | Guided walkthrough with intermediate tensors, model choices and a training exercise |
+| [Local](notebooks/Local.ipynb) | Offline inference on a dataset index or a folder of photos |
+| [Colab](notebooks/Colab.ipynb) | Hosted demonstration with a photo picker and model selectors |
+
+The main report retains the original code, charts and score tables. Run it in order after dataset setup and the evaluated checkpoint download to regenerate photo outputs. The last cell benchmarks five inference settings and can take several minutes on CPU.
+
+For review, see the [code walkthrough](docs/Walkthrough.md), [practice questions](docs/Practice.html) and [experiment leaderboard](experiments/leaderboard.json). Open the practice HTML locally in a browser.
 
 ## Try your own photo
 

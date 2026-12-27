@@ -1,0 +1,12 @@
+[
+  {
+    "rel_out": "stage6_hillclimb/s6_step1_convnext_small",
+    "run_name": "s6_step1_convnext_small",
+    "args": "--arch timm:convnext_small.fb_in22k_ft_in1k_384 --pretrained --use-attention --img-size 384 --batch-size 16 --epochs 30 --optimizer adamw --lr 3e-4 --encoder-lr 3e-5 --weight-decay 1e-4 --warmup-epochs 1 --label-smoothing 0.05 --seg-weight 1.0 --aug-strength standard --seed 42 --select-metric top1_acc"
+  },
+  {
+    "rel_out": "stage6_hillclimb/s6_step1_convnext_base",
+    "run_name": "s6_step1_convnext_base",
+    "args": "--arch timm:convnext_base.fb_in22k_ft_in1k_384 --pretrained --use-attention --img-size 384 --batch-size 16 --epochs 30 --optimizer adamw --lr 3e-4 --encoder-lr 3e-5 --weight-decay 1e-4 --warmup-epochs 1 --label-smoothing 0.05 --seg-weight 1.0 --aug-strength standard --seed 42 --select-metric top1_acc"
+  }
+]

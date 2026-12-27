@@ -1,0 +1,12 @@
+[
+  {
+    "rel_out": "stage5_bonus2_full/adamw_1e-3",
+    "run_name": "bonus2_full_adamw_1e-3",
+    "args": "--arch efficientnet_b0_unet --pretrained --img-size 256 --epochs 30 --batch-size 32 --optimizer adamw --lr 1e-3 --encoder-lr 1e-4 --weight-decay 1e-4 --warmup-epochs 1 --label-smoothing 0.05 --aug-strength standard --seed 42 --select-metric top1_acc"
+  },
+  {
+    "rel_out": "stage5_bonus2_full/sgd_1e-1",
+    "run_name": "bonus2_full_sgd_1e-1",
+    "args": "--arch efficientnet_b0_unet --pretrained --img-size 256 --epochs 30 --batch-size 32 --optimizer sgd --momentum 0.9 --lr 1e-1 --encoder-lr 1e-2 --weight-decay 1e-4 --warmup-epochs 1 --label-smoothing 0.05 --aug-strength standard --seed 42 --select-metric top1_acc"
+  }
+]

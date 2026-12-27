@@ -1,0 +1,47 @@
+[
+  {
+    "rel_out": "sealed_test_eval/core_base_unet",
+    "run_name": "core_base_unet_sealed_test",
+    "args": "--eval-only-ckpt /vol/runs/stage2_core/base_unet/best.pt --eval-test --arch base_unet --no-pretrained --img-size 256 --batch-size 32 --seg-weight 1.0 --select-metric top1_acc"
+  },
+  {
+    "rel_out": "sealed_test_eval/core_attention_unet",
+    "run_name": "core_attention_unet_sealed_test",
+    "args": "--eval-only-ckpt /vol/runs/stage2_core/attention_unet/best.pt --eval-test --arch attention_unet --no-pretrained --use-attention --img-size 256 --batch-size 32 --seg-weight 1.0 --select-metric top1_acc"
+  },
+  {
+    "rel_out": "sealed_test_eval/bonus1_mobilenet_v3_large",
+    "run_name": "bonus1_mobilenet_v3_large_sealed_test",
+    "args": "--eval-only-ckpt /vol/runs/stage3a_bonus1/mobilenet_v3_large_unet/best.pt --eval-test --arch mobilenet_v3_large_unet --pretrained --img-size 256 --batch-size 32 --seg-weight 1.0 --select-metric top1_acc"
+  },
+  {
+    "rel_out": "sealed_test_eval/bonus1_efficientnet_b0",
+    "run_name": "bonus1_efficientnet_b0_sealed_test",
+    "args": "--eval-only-ckpt /vol/runs/stage3a_bonus1/efficientnet_b0_unet/best.pt --eval-test --arch efficientnet_b0_unet --pretrained --img-size 256 --batch-size 32 --seg-weight 1.0 --select-metric top1_acc"
+  },
+  {
+    "rel_out": "sealed_test_eval/bonus1_densenet121",
+    "run_name": "bonus1_densenet121_sealed_test",
+    "args": "--eval-only-ckpt /vol/runs/stage3b_densenet121/best.pt --eval-test --arch densenet121_unet --pretrained --img-size 256 --batch-size 32 --seg-weight 1.0 --select-metric top1_acc"
+  },
+  {
+    "rel_out": "sealed_test_eval/bonus2_full_adamw_1e-3",
+    "run_name": "bonus2_full_adamw_1e-3_sealed_test",
+    "args": "--eval-only-ckpt /vol/runs/stage5_bonus2_full/adamw_1e-3/best.pt --eval-test --arch efficientnet_b0_unet --pretrained --img-size 256 --batch-size 32 --seg-weight 1.0 --select-metric top1_acc"
+  },
+  {
+    "rel_out": "sealed_test_eval/bonus2_full_sgd_1e-1",
+    "run_name": "bonus2_full_sgd_1e-1_sealed_test",
+    "args": "--eval-only-ckpt /vol/runs/stage5_bonus2_full/sgd_1e-1/best.pt --eval-test --arch efficientnet_b0_unet --pretrained --img-size 256 --batch-size 32 --seg-weight 1.0 --select-metric top1_acc"
+  },
+  {
+    "rel_out": "sealed_test_eval/bonus3_bifpn_unet",
+    "run_name": "bonus3_bifpn_unet_sealed_test",
+    "args": "--eval-only-ckpt /vol/runs/stage4_bonus3/bifpn_unet/best.pt --eval-test --arch bifpn_unet --no-pretrained --img-size 256 --batch-size 32 --seg-weight 1.0 --select-metric top1_acc"
+  },
+  {
+    "rel_out": "sealed_test_eval/bonus3_bifpn_unet_scaled",
+    "run_name": "bonus3_bifpn_unet_scaled_sealed_test",
+    "args": "--eval-only-ckpt /vol/runs/stage4_bonus3/bifpn_unet_scaled/best.pt --eval-test --arch bifpn_unet_scaled --no-pretrained --img-size 320 --batch-size 32 --seg-weight 1.0 --select-metric top1_acc"
+  }
+]
